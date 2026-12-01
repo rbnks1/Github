@@ -10,5 +10,5 @@
 | 6 | prompt-eng-interactive-tutorial | "Anthropic 1P" + AmazonBedrock tracks (last updated 2024) |
 | 7 | knowledge-work-plugins | sales, marketing, finance, legal, data, design, engineering, ... |
 
-Shipped from this stack: `my-skills/claude-stack-picker` (built from `skills/template`).
-Install: `mkdir -p ~/.claude/skills && cp -r my-skills/claude-stack-picker ~/.claude/skills/`
+Shipped from this stack: `.claude/skills/claude-stack-picker` (built from `skills/template`).
+Install: `mkdir -p ~/.claude/skills && cp -r .claude/skills/claude-stack-picker ~/.claude/skills/`
