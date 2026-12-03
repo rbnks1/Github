@@ -14,5 +14,6 @@ Shipped from this stack: `.claude/skills/claude-stack-picker` (built from `skill
 Install: `mkdir -p ~/.claude/skills && cp -r .claude/skills/claude-stack-picker ~/.claude/skills/`
 
 ## Skills included
-`.claude/skills/` holds the 19 skills from anthropics/skills (Apache 2.0; each skill carries its own LICENSE.txt, see THIRD_PARTY_NOTICES.md) plus `claude-stack-picker`.
+`.claude/skills/` holds `claude-stack-picker` plus 3 skills from anthropics/skills that aren't in the global install: `academy-guide`, `discernment-nudge`, `webapp-testing` (Apache 2.0; each carries its own LICENSE.txt, see THIRD_PARTY_NOTICES.md).
+The other 16 anthropics/skills (pdf, docx, pptx, xlsx, claude-api, …) were removed to avoid loading duplicate skill descriptions; use the globally installed copies, or the originals in `claude-stack/skills/skills/`.
 Skills from the plugin repos were not copied; install those via `/plugin`.
