@@ -5,7 +5,7 @@ description: Use when starting a new Claude project and deciding which official 
 
 # Claude stack picker
 
-Map the user's goal to a starting point. Repos are cloned under `/home/user/claude-stack/` (clone from `https://github.com/anthropics/<repo>` if missing).
+Map the user's goal to a starting point. Repos are cloned under `claude-stack/` at the root of the rbnks1/Github repo (clone from `https://github.com/anthropics/<repo>` if missing).
 
 | Goal | Start here |
 |---|---|
