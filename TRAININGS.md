@@ -44,6 +44,7 @@ Base: `https://github.com/anthropics/prompt-eng-interactive-tutorial/blob/master
 - [Extended thinking](https://github.com/anthropics/claude-cookbooks/tree/main/extended_thinking) · [Evals](https://github.com/anthropics/claude-cookbooks/tree/main/evals) · [Cost optimization](https://github.com/anthropics/claude-cookbooks/tree/main/cost_optimization)
 
 ## 5. Build something (reference repos)
+- [Build any app: setup + app-builder skill](APP_BUILDER.md) — Claude Code, cmux, GitHub, Railway, Stripe
 - [Claude Code](https://github.com/anthropics/claude-code) + [official docs](https://code.claude.com/docs/en/overview)
 - [Claude Quickstarts](https://github.com/anthropics/claude-quickstarts) — support agent, financial analyst, computer use
 - [Skills](https://github.com/anthropics/skills) — start from [template](https://github.com/anthropics/skills/tree/main/template)
