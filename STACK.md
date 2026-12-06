@@ -10,10 +10,10 @@
 | 6 | prompt-eng-interactive-tutorial | "Anthropic 1P" + AmazonBedrock tracks (last updated 2024) |
 | 7 | knowledge-work-plugins | sales, marketing, finance, legal, data, design, engineering, ... |
 
-Shipped from this stack: `.claude/skills/claude-stack-picker` (built from `skills/template`).
-Install: `mkdir -p ~/.claude/skills && cp -r .claude/skills/claude-stack-picker ~/.claude/skills/`
+Shipped from this stack: `.claude/skills/claude-stack-picker` (built from `skills/template`) and `.claude/skills/harness-refine` (a Claude Code version of Google Research's Harness² Propose–Probe–Compose loop).
+Install: `mkdir -p ~/.claude/skills && cp -r .claude/skills/claude-stack-picker .claude/skills/harness-refine ~/.claude/skills/`
 
 ## Skills included
-`.claude/skills/` holds `claude-stack-picker` plus 3 skills from anthropics/skills that aren't in the global install: `academy-guide`, `discernment-nudge`, `webapp-testing` (Apache 2.0; each carries its own LICENSE.txt, see THIRD_PARTY_NOTICES.md).
+`.claude/skills/` holds `claude-stack-picker` and `harness-refine` plus 3 skills from anthropics/skills that aren't in the global install: `academy-guide`, `discernment-nudge`, `webapp-testing` (Apache 2.0; each carries its own LICENSE.txt, see THIRD_PARTY_NOTICES.md).
 The other 16 anthropics/skills (pdf, docx, pptx, xlsx, claude-api, …) were removed to avoid loading duplicate skill descriptions; use the globally installed copies, or the originals in `claude-stack/skills/skills/`.
 Skills from the plugin repos were not copied; install those via `/plugin`.

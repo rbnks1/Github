@@ -6,6 +6,7 @@ The 7 repos from [STACK.md](STACK.md) are cloned locally under `claude-stack/` (
 ## The guide
 - [Academy guide skill](.claude/skills/academy-guide/SKILL.md) — how Claude picks Claude Academy courses for you
 - [Stack picker skill](.claude/skills/claude-stack-picker/SKILL.md) — which of the 7 repos to start from for a goal
+- [Harness refine skill](.claude/skills/harness-refine/SKILL.md) — make Claude Code learn from its own runs (Harness² loop: run, propose, probe, compose, select, reflect); try it on `examples/ledger-demo`
 - [Claude Academy resources library](https://academy.claude.com/resources) — searchable list of every course, tutorial and use case
 
 ## 1. Claude Academy (official courses, most with certificates)
