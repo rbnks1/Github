@@ -19,4 +19,4 @@ The other 16 anthropics/skills (pdf, docx, pptx, xlsx, claude-api, …) were rem
 Skills from the plugin repos were not copied; install those via `/plugin`.
 
 ## Plugins and free-model fallback
-See `FREELLMAPI-SETUP.md`: Ponytail, Lemo-Opuscar, SkillSpector, Pozy, and how to run Claude Code on free models when credits run out.
+See `FREELLMAPI-SETUP.md`: Ponytail, Lemo-Opuscar, SkillSpector, Pozy, Agent Reach, and how to run Claude Code on free models when credits run out.

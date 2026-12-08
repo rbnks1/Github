@@ -1,6 +1,6 @@
 # Claude Code plugins + FreeLLMAPI fallback
 
-## Plugins (from the @jack.workflows reel)
+## Plugins (from the @jack.workflows and @ai.zygis reels)
 
 Checked with NVIDIA SkillSpector (static scan, no LLM pass) before installing: no real issues found.
 
@@ -11,13 +11,24 @@ claude mcp add --scope user --transport http pozy https://mcp.pozy.ai/mcp   # pa
 pip install skillspector    # scan a skill before installing: skillspector scan <dir> --no-llm
 ```
 
+Agent Reach: install only from GitHub, never `pip install agent-reach` (that PyPI name is a different package).
+Ask Claude Code: "Install Agent Reach: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md"
+
 | Plugin | What it does |
 |---|---|
 | Ponytail | Smaller diffs, fewer tokens, cost/test band (terminal and desktop app only) |
 | Lemo-Opuscar | Animated films made in code, in a chosen style |
 | SkillSpector | Scans skills/plugins for malicious code |
 | Pozy | Posts and answers DMs/comments on your socials, after your yes |
+| Agent Reach | Reads LinkedIn, Instagram, X, Reddit and more for free. Read-only. Logged-in sites reuse a copy of your Chrome login for that site: use a spare account, since platforms can restrict accounts used for automated access |
 | FreeLLMAPI | Free non-Claude models as a backup (below) |
+
+## Installing on a Mac with the Claude Code sandbox on
+
+The sandbox blocks plugin installs (no write to `~/.claude/plugins`, no network to Anthropic).
+Run the plugin commands above in a normal Terminal, not through a sandboxed Claude Code session.
+To let sandboxed tools download Instagram reels, add to `sandbox.network.allowedDomains` in
+`~/.claude/settings.json`: `"instagram.com", "*.instagram.com", "*.cdninstagram.com", "*.fbcdn.net"`.
 
 ## FreeLLMAPI: free models when Claude credits run out
 
