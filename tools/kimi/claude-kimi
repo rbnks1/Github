@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# claude-kimi: run Claude Code on Kimi K3 (Moonshot) instead of Claude.
+# Plain `claude` is untouched, so switching = typing `claude` or `claude-kimi`.
+# Usage: claude-kimi [any claude args]     e.g. claude-kimi -c   (continue last chat on Kimi)
+#        claude-kimi --check                 test the key + endpoint with one tiny request
+set -euo pipefail
+
+KEY_FILE="${KIMI_KEY_FILE:-$HOME/.config/kimi/api_key}"
+BASE_URL="${KIMI_BASE_URL:-https://api.moonshot.ai/anthropic}"
+MODEL="${KIMI_MODEL:-kimi-k3[1m]}"
+
+key="${MOONSHOT_API_KEY:-}"
+if [ -z "$key" ] && [ -r "$KEY_FILE" ]; then key="$(tr -d '[:space:]' < "$KEY_FILE")"; fi
+if [ -z "$key" ]; then
+  echo "claude-kimi: no Kimi key. Run install.sh, or put it in $KEY_FILE, or export MOONSHOT_API_KEY." >&2
+  exit 1
+fi
+
+if [ "${1:-}" = "--check" ]; then
+  out="$(curl -sS -m 60 "$BASE_URL/v1/messages" \
+    -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
+    --data "{\"model\":\"${MODEL%\[1m\]}\",\"max_tokens\":20,\"messages\":[{\"role\":\"user\",\"content\":\"Reply with just: OK\"}]}" \
+    -w '\n%{http_code}')"
+  code="${out##*$'\n'}"; body="${out%$'\n'*}"
+  case "$code" in
+    200) echo "Kimi OK ($MODEL via $BASE_URL)"; exit 0 ;;
+    401) echo "Kimi key rejected (401). Check the key and that it was made on platform.kimi.ai." >&2 ;;
+    429) echo "Kimi key works, but the account is out of credit or rate-limited (429):" >&2; echo "$body" >&2 ;;
+    *)   echo "Kimi check failed (HTTP $code):" >&2; echo "$body" >&2 ;;
+  esac
+  exit 1
+fi
+
+# A saved Claude API key would conflict with the Kimi token.
+unset ANTHROPIC_API_KEY
+export ANTHROPIC_BASE_URL="$BASE_URL"
+export ANTHROPIC_AUTH_TOKEN="$key"
+export ANTHROPIC_MODEL="$MODEL"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="$MODEL"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="$MODEL"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="$MODEL"
+export ANTHROPIC_DEFAULT_FABLE_MODEL="$MODEL"
+export CLAUDE_CODE_SUBAGENT_MODEL="$MODEL"
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW="${KIMI_COMPACT_WINDOW:-1000000}"
+export CLAUDE_CODE_EFFORT_LEVEL="${KIMI_EFFORT:-max}"
+
+exec "${CLAUDE_BIN:-claude}" "$@"

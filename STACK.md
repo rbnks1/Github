@@ -21,3 +21,5 @@ Skills from the plugin repos were not copied; install those via `/plugin`.
 ## Tools
 - **Scrapling** — web scraper that looks like a real browser, gets past most bot blocking (incl. Cloudflare), and finds data again after a page's layout changes. Repo: https://github.com/D4Vinci/Scrapling. Gives Claude an MCP server (`ScraplingServer`: `make_request`, `browser_fetch_once`, `browser_*` sessions, screenshots).
   Install + connect to Claude Code: `bash tools/scrapling/setup.sh` (needs open internet). Then ask Claude e.g. "scrape the product names from <url>".
+- **Kimi backup** — when Claude usage runs out, `claude-kimi` runs Claude Code on Kimi K3 (Moonshot); plain `claude` stays on Claude. `claude-kimi -c` continues the same conversation.
+  Install: `bash tools/kimi/install.sh`, then `claude-kimi --check`. Details: `tools/kimi/README.md`.
