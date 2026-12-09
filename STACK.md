@@ -23,3 +23,5 @@ Skills from the plugin repos were not copied; install those via `/plugin`.
   Install + connect to Claude Code: `bash tools/scrapling/setup.sh` (needs open internet). Then ask Claude e.g. "scrape the product names from <url>".
 - **Kimi backup** — when Claude usage runs out, `claude-kimi` runs Claude Code on Kimi K3 (Moonshot); plain `claude` stays on Claude. `claude-kimi -c` continues the same conversation.
   Install: `bash tools/kimi/install.sh`, then `claude-kimi --check`. Details: `tools/kimi/README.md`.
+- **RunPod GPUs** — lets Claude rent GPUs by the hour on RunPod (Blender renders, training, hosting models) through RunPod's official MCP server (147 tools). Repo: https://github.com/runpod/runpod-mcp.
+  Install: `bash tools/runpod/setup.sh`, then `/mcp` > runpod > sign in. Stop pods when done: they bill while running. Details: `tools/runpod/README.md`.
