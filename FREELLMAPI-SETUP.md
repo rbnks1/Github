@@ -40,7 +40,7 @@ To let sandboxed tools download Instagram reels, add to `sandbox.network.allowed
 1. `node --version` must be 20.18 or newer (nodejs.org, LTS).
 2. Install the desktop app: Microsoft Store "FreeLLMAPI" (Windows) or the `.dmg` from
    https://github.com/tashfeenahmed/freellmapi/releases/latest (Mac). It runs in the tray / menu bar.
-3. Tray icon > Open Dashboard > **Keys**: paste free API keys from a few providers:
+3. Tray icon > Open Dashboard > **Keys**: paste free API keys from a few providers (full list with links: `FREELLMAPI-KEYS.md`):
    Google (aistudio.google.com), Groq (console.groq.com), Cerebras (cloud.cerebras.ai), OpenRouter (openrouter.ai).
    More keys = more free capacity; it moves to the next provider when one hits its limit.
 4. Copy the unified key (`freellmapi-...`) from the tray popover.
