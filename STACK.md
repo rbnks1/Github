@@ -25,3 +25,4 @@ Skills from the plugin repos were not copied; install those via `/plugin`.
   Install: `bash tools/kimi/install.sh`, then `claude-kimi --check`. Details: `tools/kimi/README.md`.
 - **RunPod GPUs** — lets Claude rent GPUs by the hour on RunPod (Blender renders, training, hosting models) through RunPod's official MCP server (147 tools). Repo: https://github.com/runpod/runpod-mcp.
   Install: `bash tools/runpod/setup.sh`, then `/mcp` > runpod > sign in. Stop pods when done: they bill while running. Details: `tools/runpod/README.md`.
+- **AI stack (video / design / reverse engineering / voice)** — HyperFrames, Hallmark, REA, VoiceStudio. Install: `bash tools/ai-stack/setup.sh` (auto-runs on session start via `.claude/settings.json`). Routing rules in `CLAUDE.md`.
