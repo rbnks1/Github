@@ -107,6 +107,13 @@ export class HttpTransport extends EventEmitter implements ITransport {
           : refuseOpenRequest(info.req, this.config.host, this.config.corsOrigins) === undefined,
     });
 
+    // WebSocketServer re-emits the underlying http server's errors (EADDRINUSE,
+    // EAFNOSUPPORT, ...). Without a listener Node throws them as uncaught. The
+    // listen() promise below already rejects on the same error, so just absorb it.
+    this.wss.on('error', (error) => {
+      this.logger.debug('WebSocket server error', { error: String(error) });
+    });
+
     this.setupWebSocketHandlers();
 
     await new Promise<void>((resolve, reject) => {

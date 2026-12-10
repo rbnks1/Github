@@ -19,18 +19,14 @@
       "Bash(git log:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push)",
-      "Bash(git config:*)",
       "Bash(git tag:*)",
       "Bash(git branch:*)",
       "Bash(git checkout:*)",
       "Bash(git stash:*)",
       "Bash(jq:*)",
-      "Bash(node:*)",
       "Bash(which:*)",
       "Bash(pwd)",
       "Bash(ls:*)",
-      "Bash(npx:*)",
       "mcp__claude-flow__*",
       "mcp__ruv-swarm__*",
       "mcp__flow-nexus__*"
@@ -284,7 +280,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "ruflo@latest",
+        "ruflo@3.85.1",
         "mcp",
         "start"
       ]

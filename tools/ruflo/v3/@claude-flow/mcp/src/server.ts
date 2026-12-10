@@ -244,9 +244,20 @@ export class MCPServer extends EventEmitter implements IMCPServer {
 
       const started: ITransport[] = [];
       try {
-        for (const transport of transports) {
-          await transport.start();
-          started.push(transport);
+        for (const [index, transport] of transports.entries()) {
+          try {
+            await transport.start();
+            started.push(transport);
+          } catch (error) {
+            // Only the primary host is required. An extra host (e.g. ::1) can be
+            // unavailable on machines without that address family: skip it.
+            const code = (error as NodeJS.ErrnoException)?.code;
+            if (index > 0 && (code === 'EAFNOSUPPORT' || code === 'EADDRNOTAVAIL')) {
+              this.logger.warn('Skipping unavailable listen address', { host: hosts[index], code });
+              continue;
+            }
+            throw error;
+          }
         }
       } catch (error) {
         await Promise.all(started.map((transport) => transport.stop()));

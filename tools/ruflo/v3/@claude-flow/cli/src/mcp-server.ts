@@ -216,6 +216,20 @@ function definedFields<T extends Record<string, number | undefined>>(fields: T):
  */
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
+/**
+ * True when this machine has an IPv6 loopback address. Containers and some
+ * minimal kernels have none; binding `::1` there fails with EAFNOSUPPORT.
+ */
+function hasIpv6Loopback(): boolean {
+  try {
+    return Object.values(os.networkInterfaces()).some((addrs) =>
+      (addrs ?? []).some((a) => a.family === 'IPv6' && a.address === '::1'),
+    );
+  } catch {
+    return false;
+  }
+}
+
 /** Exported for tests — see LOOPBACK_HOSTS. */
 export function isLoopbackHost(host: string): boolean {
   return LOOPBACK_HOSTS.has(host);
@@ -1202,7 +1216,7 @@ export class MCPServerManager extends EventEmitter {
         version: '3.0.0',
         transport: this.options.transport as 'http' | 'websocket',
         host: dualLoopback ? '127.0.0.1' : this.options.host,
-        additionalHosts: dualLoopback && this.options.transport === 'http' ? ['::1'] : undefined,
+        additionalHosts: dualLoopback && this.options.transport === 'http' && hasIpv6Loopback() ? ['::1'] : undefined,
         port: this.options.port,
         enableMetrics: true,
         enableCaching: true,
