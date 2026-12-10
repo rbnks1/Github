@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superlite - parallel, cost-tiered builds for Claude Code</title>
+<meta name="description" content="One spec, one approval, then walk away. Opus plans, Sonnet builds, Haiku handles the grunt work.">
+<style>
+:root{--bg:#0e0f12;--fg:#ece9e2;--mut:#9a978f;--acc:#f0b429;--card:#17181d;--line:#2a2c33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:64px 24px}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--acc)}.lead{font-size:1.2rem;color:var(--mut);max-width:620px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:32px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card b{color:var(--acc)}h2{margin-top:48px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+a{color:var(--acc)}footer{margin-top:56px;color:var(--mut);font-size:.85rem}
+</style></head><body><main>
+<h1>Build it in half the time.<br><span>Superlite.</span></h1>
+<p class="lead">A Claude Code plugin. Hand it a spec, approve one plan, walk away. Tasks run in parallel on the cheapest model that can do them well.</p>
+<pre>/plugin marketplace add rbnks1/Github
+/plugin install superlite@rbnks1-plugins
+/superlite Build a CLI todo app with tests</pre>
+<div class="grid">
+<div class="card"><b>1. Plan once</b><br>Spec becomes a validated task graph with file ownership. One approval.</div>
+<div class="card"><b>2. Parallel waves</b><br>Independent tasks run at the same time, never two agents on one file.</div>
+<div class="card"><b>3. Tiered models</b><br>Opus orchestrates, Sonnet builds and reviews, Haiku does grunt work.</div>
+<div class="card"><b>4. Decision log</b><br>Integration check, review, and every judgment call written down.</div>
+</div>
+<h2>Model routing</h2>
+<table><tr><th>Tier</th><th>Role</th></tr>
+<tr><td>Opus</td><td>Plans, defines contracts, merges, judges</td></tr>
+<tr><td>Sonnet</td><td>Implements logic and tests, integrates, reviews</td></tr>
+<tr><td>Haiku</td><td>Scaffolding, config, boilerplate, fixtures, docs</td></tr></table>
+<footer>Independent implementation of the workflow shown in a public reel; not affiliated with the original. <a href="https://github.com/rbnks1/Github/tree/main/superlite">Source on GitHub</a>.</footer>
+</main></body></html>

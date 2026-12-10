@@ -1,0 +1,8 @@
+{
+  "name": "superlite",
+  "version": "0.1.0",
+  "description": "Fast, cheap, parallel build orchestration: one spec, one approval, tiered agents (Opus/Sonnet/Haiku), integration check, review, and a decision log.",
+  "author": { "name": "rbnks1" },
+  "license": "MIT",
+  "keywords": ["orchestration", "parallel-agents", "cost-routing", "workflow"]
+}

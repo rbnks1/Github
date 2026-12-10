@@ -1,0 +1,11 @@
+{
+  "name": "rbnks1-plugins",
+  "owner": { "name": "rbnks1" },
+  "plugins": [
+    {
+      "name": "superlite",
+      "source": "./superlite",
+      "description": "Spec in, approve one plan, walk away. Parallel agents routed by cost tier (Opus plans, Sonnet builds/reviews, Haiku does grunt work)."
+    }
+  ]
+}
