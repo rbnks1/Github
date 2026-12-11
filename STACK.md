@@ -28,3 +28,5 @@ Skills from the plugin repos were not copied; install those via `/plugin`.
 - **AI stack (video / design / reverse engineering / voice)** — HyperFrames, Hallmark, REA, VoiceStudio. Install: `bash tools/ai-stack/setup.sh` (auto-runs on session start via `.claude/settings.json`). Routing rules in `CLAUDE.md`.
 - **Halo (voice + screen assistant for Mac)** — hold ⌥ Space and ask out loud; Claude sees your screen, searches the web, answers by voice, opens dashboards in a floating panel and points/draws on your screen. Native Swift menu-bar app, macOS 14+.
   Install: `bash tools/halo/scripts/install.sh` (needs Xcode or Command Line Tools), then add your Anthropic API key from the ◎ menu. Details: `tools/halo/README.md`.
+- **Game + sound stack** — 13 tools from three Instagram reels: Claude Code Game Studios, Sprite Gen, Godot MCP, Godogen, Unity MCP, Earshot, sfxwright, Openverse, Jolt Physics, Recast, Terrain3D, Voxel Tools, Effekseer.
+  Install: `bash tools/game-stack/setup.sh` (add `libs` for engine sources). Godot add-ons: `bash tools/game-stack/godot-addons.sh <project>`. Details + what was verified: `tools/game-stack/README.md`.
